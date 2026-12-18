@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e6ecec" />
+    <meta name="description" content="잠깐의 쉼을 위한 겨울 풍경 플립 타이머. 강의 쉬는 시간과 점심시간을 편안하게." />
+    <title>Winterlude — A moment to pause</title>
+    <link rel="icon" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="app">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Winterlude 홈"><span class="brand-symbol">✳</span> winterlude<span class="brand-dot">.</span></a>
+        <nav class="toolbar" aria-label="타이머 도구">
+          <button class="icon-button" id="sound-button" aria-label="종료 알림 소리 켜기" aria-pressed="false" title="종료 알림 소리"></button>
+          <button class="icon-button" id="fullscreen-button" aria-label="전체 화면" title="전체 화면"></button>
+          <span class="toolbar-divider"></span>
+          <button class="settings-button" id="settings-button"><span id="settings-icon"></span><span>Timer settings</span></button>
+        </nav>
+      </header>
+      <main>
+        <section class="timer-section" aria-label="쉬는 시간 타이머">
+          <div class="eyebrow"><span class="status-dot"></span><span id="status-label">A LITTLE TIME FOR YOURSELF</span></div>
+          <h1 id="headline">Take a breather.</h1>
+          <p class="intro" id="intro">잠시 쉬어가세요. 더 좋은 시작을 위해.</p>
+          <time class="current-datetime" id="current-datetime"><span id="current-date"></span><span id="current-time"></span></time>
+          <div class="clock" id="clock" role="timer" aria-label="남은 시간 0시간 10분 0초"></div>
+          <div class="controls">
+            <button class="reset-button" id="reset-button" aria-label="타이머 초기화" title="타이머 초기화"></button>
+            <button class="start-button" id="start-button"></button>
+            <span class="control-balance" aria-hidden="true"></span>
+          </div>
+          <p class="control-hint" id="control-hint">Make room for a little pause.</p>
+        </section>
+      </main>
+      <footer class="footer"><span class="footer-note"><span class="tiny-snowflake">❄</span> A quiet moment. A fresh start.</span><span class="scene-label"><span class="scene-line"></span> WINTER IN THE DOLOMITES <span class="scene-coordinate">46°29′ N &nbsp; 11°51′ E</span></span></footer>
+    </div>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form id="settings-form">
+        <div class="dialog-top"><span class="dialog-eyebrow">YOUR MOMENT OF PAUSE</span><button type="button" class="icon-button" id="close-settings" aria-label="설정 닫기"></button></div>
+        <h2 id="settings-title">Set your timer.</h2>
+        <p class="dialog-description">얼마나 쉬어갈까요?</p>
+        <div class="timer-modes" role="group" aria-label="타이머 설정 방식"><button type="button" id="duration-mode" aria-pressed="true">시간 길이</button><button type="button" id="target-mode" aria-pressed="false">시작 시각</button></div>
+        <div id="duration-settings">
+        <div class="time-inputs"><label>HOURS <input id="hours-input" name="hours" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" aria-label="시간" /></label><span>:</span><label>MINUTES <input id="minutes-input" name="minutes" type="number" min="0" max="59" step="1" value="10" inputmode="numeric" aria-label="분" /></label></div>
+        <p class="preset-label">A LITTLE INSPIRATION</p>
+        <div class="presets"><button type="button" data-minutes="5">5 min<span>잠깐의 여유</span></button><button type="button" data-minutes="10">10 min<span>쉬는 시간</span></button><button type="button" data-minutes="60">60 min<span>점심시간</span></button></div>
+        </div>
+        <div id="target-settings" hidden><label class="target-label" for="target-time">시작할 시각</label><input id="target-time" type="time" value="09:00" /><p class="target-help">이미 지난 시각이면 다음 날로 설정됩니다. 설정 즉시 카운트다운이 시작됩니다.</p></div>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button type="submit" class="apply-button">Set timer <span>↗</span></button>
+        <p class="dialog-footnote" id="settings-footnote">시간을 설정한 후 Start를 눌러 시작하세요.</p>
+      </form>
+    </dialog>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+    <script defer src="./src/main.js"></script>
+  </body>
+</html>

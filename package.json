@@ -1,0 +1,7 @@
+{
+  "name": "winterlude",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node scripts/server.mjs", "build": "node scripts/build.mjs", "preview": "node scripts/server.mjs --preview", "test": "node --test tests/*.test.mjs" }
+}
